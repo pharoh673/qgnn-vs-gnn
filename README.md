@@ -9,6 +9,16 @@ accuracy number. The classical GNN is the control; the QGNN is the treatment.
 
 Everything runs **locally** (CPU statevector). No cloud, no QPU, no paid APIs.
 
+## Summary at a glance
+
+![Plain-language summary: the quantum model matches the standard one's quality using ~80x fewer settings, but is ~2000x slower because it is simulated, and that simulation cost doubles per atom](results/plots/plain_summary.png)
+
+In one line: the quantum model reached the **same prediction quality** (AUC ≈ 0.77)
+as a standard GNN while using **~80× fewer trainable parameters** — but trained
+**~2000× slower**, because a classical CPU must *simulate* the quantum circuit
+(a cost of the simulation, not of quantum hardware). See [REPORT.md](REPORT.md)
+for the full, rigorous analysis with error bars.
+
 ## Quick start (fresh machine)
 
 ```bash
@@ -33,6 +43,7 @@ python run_all.py --profile smoke
   learning curves (accuracy + AUC vs N), training-cost curves, qubit-cost scaling
   (exponential sim cost), convergence, barren-plateau diagnostic, init-sensitivity.
   Regenerate the qubit-cost plot with `python scripts/04_plot_qubit_scaling.py`.
+  The plain-language summary image is `python scripts/05_plot_summary.py`.
 - `REPORT.md` — written head-to-head analysis with hypotheses vs evidence.
 
 ## Pipeline (phase by phase)
