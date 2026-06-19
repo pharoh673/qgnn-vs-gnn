@@ -20,7 +20,7 @@
 
 ## 3. Hypotheses vs evidence
 ### H1 — Speed: classical trains orders of magnitude faster per epoch.
-Mean epoch time: classical ≈ 18.7 ms, QGNN ≈ 37060.4 ms (**1977× slower**). **CONFIRMED.** The gap is statevector-simulation cost, growing steeply with qubits/edges — a property of the *simulation*, not of quantum hardware.
+Mean epoch time: classical ≈ 18.7 ms, QGNN ≈ 37060.4 ms (**1977× slower**). **CONFIRMED.** The gap is statevector-simulation cost, growing steeply with qubits/edges — a property of the *simulation*, not of quantum hardware. See `plots/training_cost.png` (cost vs params and vs training-set size) and `plots/qubit_cost_scaling.png` (per-graph cost ~doubles per qubit, the exponential statevector wall).
 
 ### H2 — Parameter efficiency: QGNN reaches comparable accuracy with fewer params.
 Tuned QGNN: **15 params**, test AUC 0.771. Best tuned classical (GIN): 1235 params, test AUC 0.764. The QGNN uses **~82× fewer parameters** and reaches a higher AUC. **SUPPORTED.** Even the most-shrunk parameter-matched classical GNN (~38 params) cannot go as small as the QGNN. See `plots/efficiency_frontier.png`.

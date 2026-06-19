@@ -29,8 +29,10 @@ python run_all.py --profile smoke
 - `data/` — downloaded/processed MUTAG, split manifests, saved graphs.
 - `results/results.csv` — one row per (model, config, seed): params, depth,
   qubits, train time, epochs, train/val/test acc, F1, AUC, mean grad-variance.
-- `results/plots/` — efficiency frontier, learning curves, training-cost curves,
-  convergence, barren-plateau diagnostic, init-sensitivity.
+- `results/plots/` — efficiency frontier (accuracy + AUC vs #params, log axis),
+  learning curves (accuracy + AUC vs N), training-cost curves, qubit-cost scaling
+  (exponential sim cost), convergence, barren-plateau diagnostic, init-sensitivity.
+  Regenerate the qubit-cost plot with `python scripts/04_plot_qubit_scaling.py`.
 - `REPORT.md` — written head-to-head analysis with hypotheses vs evidence.
 
 ## Pipeline (phase by phase)

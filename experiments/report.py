@@ -166,7 +166,9 @@ def build_report(df: pd.DataFrame) -> str:
     A(f"Mean epoch time: classical ≈ {c_t*1000:.1f} ms, QGNN ≈ {q_t*1000:.1f} ms "
       f"(**{ratio:.0f}× slower**). **CONFIRMED.** The gap is statevector-"
       "simulation cost, growing steeply with qubits/edges — a property of the "
-      "*simulation*, not of quantum hardware.\n")
+      "*simulation*, not of quantum hardware. See `plots/training_cost.png` "
+      "(cost vs params and vs training-set size) and `plots/qubit_cost_scaling.png` "
+      "(per-graph cost ~doubles per qubit, the exponential statevector wall).\n")
 
     # H2 Parameter efficiency
     A("\n### H2 — Parameter efficiency: QGNN reaches comparable accuracy with fewer params.\n")
