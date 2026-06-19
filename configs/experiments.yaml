@@ -1,0 +1,71 @@
+# Phase 4 — experiment matrix. Single source of truth for the controlled sweep.
+# Every cell is averaged over `seeds`; results are cached so reruns are cheap.
+#
+# Fairness invariants (held FIXED across all models within a comparison):
+#   optimizer=Adam, loss=BCEWithLogits, lr/grad_clip/max_epochs/patience as below,
+#   identical seeds, identical metric definitions, identical splits.
+
+seeds: [0, 1, 2]            # >=3 seeds per cell -> mean +/- std
+
+# Shared training protocol (the fairness contract).
+train:
+  lr: 0.02
+  weight_decay: 0.0
+  max_epochs: 120
+  patience: 25
+  grad_clip: 1.0
+  target_acc: 0.8
+  batch_size: 16            # capacity-friendly; QGNN cost dominated by per-graph sim
+
+# Learning-curve axis (Phase 1 nested subsets). 'full' always included.
+# Use null to mean "all configured subset sizes present in the manifest".
+data_subsets: [10, 20, 40, full]
+
+# --- Model capacity grids (>=3 parameter counts each) -----------------------
+# Classical: vary width/depth. Include a parameter-matched point appended at
+# runtime (hidden_dim auto-fit to the QGNN param count) when match_qgnn: true.
+models:
+  gcn:
+    builder: classical
+    conv: gcn
+    grid:
+      - {hidden_dim: 8,  n_layers: 2}
+      - {hidden_dim: 16, n_layers: 2}
+      - {hidden_dim: 32, n_layers: 3}
+    match_qgnn: true
+
+  gin:
+    builder: classical
+    conv: gin
+    grid:
+      - {hidden_dim: 8,  n_layers: 2}
+      - {hidden_dim: 16, n_layers: 2}
+      - {hidden_dim: 32, n_layers: 3}
+    match_qgnn: true
+
+  qgnn:
+    builder: quantum
+    # Depth axis capped at L2: the L4 (4-layer) full-data cells run ~80 min each
+    # under statevector sim and repeatedly got killed by host restarts. Weight-
+    # sharing makes QGNN params nearly depth-independent (L1=15, L2=19, L4=27),
+    # so dropping L4 costs little; the capacity story rests on the classical
+    # sweep (31->6628 params) + the QGNN's tiny footprint. Documented asymmetry.
+    grid:
+      - {n_layers: 1, n_reupload: 1}
+      - {n_layers: 2, n_reupload: 1}
+    # QGNN-only axis: initialization sensitivity (Phase 4 axis 3).
+    init_schemes: [small, uniform, identity]
+
+# Smoke profile: a tiny, fast subset of the matrix to validate the pipeline
+# end-to-end (1 seed, smallest configs) before launching the full sweep.
+smoke:
+  seeds: [0]
+  data_subsets: [10, full]
+  train: {max_epochs: 8, patience: 5}
+  models:
+    gin:
+      grid: [{hidden_dim: 8, n_layers: 2}]
+      match_qgnn: false
+    qgnn:
+      grid: [{n_layers: 1, n_reupload: 1}]
+      init_schemes: [small]

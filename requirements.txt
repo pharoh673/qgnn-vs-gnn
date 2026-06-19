@@ -1,0 +1,24 @@
+# QGNN vs GNN — pinned environment (Python 3.10–3.12, CPU statevector, local-only)
+# Detected on build machine: Python 3.12.0, numpy 2.4.2 preinstalled.
+# These pins are a known-compatible set for py3.12 + numpy 2.x, CPU-only.
+# Install:  python -m pip install -r requirements.txt
+# If torch/PyG wheels resolve poorly on your platform, see README for the
+# CPU index-url install line.
+
+numpy==2.4.2
+scipy==1.15.1
+pandas==2.2.3
+scikit-learn==1.9.0
+matplotlib==3.10.9
+networkx==3.4.2
+psutil==7.2.2
+PyYAML==6.0.3
+
+# --- Deep learning / classical GNN ---
+torch==2.5.1
+torch-geometric==2.6.1
+
+# --- Quantum (statevector simulation only; no QPU, no cloud) ---
+# 0.43.x is the first stable line that supports numpy 2.x (0.40 caps numpy<2.1).
+pennylane==0.43.3
+pennylane-lightning==0.43.0

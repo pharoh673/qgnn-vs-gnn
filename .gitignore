@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Re-downloadable raw dataset (01_build_data.py refetches MUTAG)
+data/TUDataset/
+
+# Per-cell run cache & histories (intermediate; regenerable, hundreds of files)
+results/cache/
+results/histories/
+results/*.log
+data/pip_install.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
