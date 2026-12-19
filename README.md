@@ -11,13 +11,9 @@ Everything runs **locally** (CPU statevector). No cloud, no QPU, no paid APIs.
 
 ## Summary at a glance
 
-![Plain-language summary: the quantum model matches the standard one's quality using ~80x fewer settings, but is ~2000x slower because it is simulated, and that simulation cost doubles per atom](results/plots/plain_summary.png)
+On the filtered MUTAG dataset, the validation-selected QGNN used 15 trainable parameters and the GIN used 1,235. Their mean test ROC-AUCs were close (0.771 and 0.764), while GIN had higher mean F1 (0.666 vs 0.488). A simulated QGNN epoch took 26.0 seconds on CPU, compared with 0.017 seconds for GIN.
 
-In one line: the quantum model reached the **same prediction quality** (AUC ≈ 0.77)
-as a standard GNN while using **~80× fewer trainable parameters** — but trained
-**~2000× slower**, because a classical CPU must *simulate* the quantum circuit
-(a cost of the simulation, not of quantum hardware). See [REPORT.md](REPORT.md)
-for the full, rigorous analysis with error bars.
+The comparison uses three seeds and a test set of about 20 graphs. Similar AUCs here do not establish equivalence. The [full report](REPORT.md) gives variation across seeds, selection criteria and missing runs.
 
 ## Quick start (fresh machine)
 
